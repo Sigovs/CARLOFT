@@ -12,6 +12,13 @@ const paths = {
       <path d="m12 5 7 7-7 7" />
     </>
   ),
+  // outbound link (another site, new tab) — Lucide arrow-up-right
+  'arrow-up-right': (
+    <>
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </>
+  ),
   instagram: (
     <>
       <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />

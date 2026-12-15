@@ -12,7 +12,7 @@
  */
 
 import { asset } from '../asset.js'
-import { V6 } from '../version.js'
+import { V6, V7 } from '../version.js'
 
 const N = {
   'porsche-918-spyder-2015': 3, 'porsche-911-gt2rs-2018': 4, 'porsche-911-sport-classic-2023': 4,
@@ -144,8 +144,8 @@ export const HOME_TO_STOCK = {
   gt350: 'ford-mustang-gt350-2020', cayman: 'porsche-718-cayman-gts-2022',
   'range-rover': 'land-rover-range-rover-2024', g63: 'mercedes-amg-g63-2025',
 }
-/* V6 pages link to V6 pages; V5 stays on its own three */
-const ED = V6 ? 'v6' : 'v5'
+/* each edition's pages link to their own three (V7 → _v7, V6 → _v6, V5 → _v5) */
+const ED = V7 ? 'v7' : V6 ? 'v6' : 'v5'
 export const SRP_URL = `inventory_${ED}.html`
 export const HOME_URL = `index_${ED}.html`
 export const vdpUrl = (id) => `vehicle_${ED}.html?id=${encodeURIComponent(id)}`

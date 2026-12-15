@@ -44,3 +44,11 @@ export const V6 = V5 && document.documentElement.dataset.edition === 'v6'
  * page's sections from the inner pages, and the bar is solid there from the start.
  */
 export const PAGE = (typeof document !== 'undefined' && document.documentElement.dataset.page) || 'home'
+
+/**
+ * V7 — index_v7.html, inventory_v7.html, vehicle_v7.html (Alex, 2026-12-15: the client round on
+ * top of the published V6). The pages keep data-edition="v6" (every V6 fix applies) and add
+ * data-cut="v7"; V7 changes branch on this flag or live in src/styles/v7.css, scoped to
+ * :root[data-cut='v7']. The _v6 pages never move.
+ */
+export const V7 = V6 && document.documentElement.dataset.cut === 'v7'

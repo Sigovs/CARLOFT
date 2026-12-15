@@ -1,6 +1,7 @@
 import { brand } from '../data/brand.js'
 import Icon from './Icon.jsx'
 import { photos, photoProps } from '../data/photos.js'
+import { V7 } from '../data/version.js'
 
 /**
  * Service (#service) — BRIEF §14.7. White; plate LEFT (54%, full section
@@ -31,8 +32,9 @@ export default function Service() {
       className="chapter chapter--media-left service"
       data-motion-root="service"
       aria-labelledby="service-title"
+      {...(V7 && { 'data-stair-x': 32, 'data-stair-x-m': 12 })}
     >
-      <div className="chapter__media" data-motion="image" data-reveal="up">
+      <div className="chapter__media" data-motion="image" data-side="left" data-reveal={V7 ? 'rake' : 'up'}>
         <div className="chapter__layer chapter__layer--tall">
           <img
               {...photoProps(photos.service)}
@@ -60,7 +62,7 @@ export default function Service() {
               <div>
                 <h3 className="title">{s.title}</h3>
                 <p className="small service__text">{s.text}</p>
-              </div>
+        </div>
             </li>
           ))}
         </ol>

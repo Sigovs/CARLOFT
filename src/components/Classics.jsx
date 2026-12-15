@@ -1,6 +1,6 @@
 import { memo, useRef } from 'react'
 import Icon from './Icon.jsx'
-import { V2_3 } from '../data/version.js'
+import { V2_3, V7 } from '../data/version.js'
 import { useClassicsSequence } from '../motion/useClassicsSequence.js'
 import { photos, photoProps } from '../data/photos.js'
 
@@ -60,7 +60,8 @@ function Classics({ headerRef }) {
                 We buy, sell, consign and restore classic American muscle — from honest drivers to full restorations.
               </p>
               <ul className="tags" aria-label="What we do with classics">
-                {['Buy', 'Sell', 'Consign', 'Restore'].map((t) => (
+                {/* V7: financing for classics too (Woodside Credit, src/data/v7/finance.js) — the Finance band repeats it */}
+                {(V7 ? ['Buy', 'Sell', 'Consign', 'Restore', 'Finance'] : ['Buy', 'Sell', 'Consign', 'Restore']).map((t) => (
                   <li className="pill pill--chip-dark" key={t}>
                     {t}
                   </li>

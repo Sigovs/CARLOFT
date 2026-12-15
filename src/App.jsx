@@ -9,7 +9,9 @@ import ServiceFinance from './components/ServiceFinance.jsx'
 import About from './components/About.jsx'
 import Reviews from './components/Reviews.jsx'
 import ReviewsEditorial from './components/v2/ReviewsEditorial.jsx'
-import { V2, V2_2 } from './data/version.js'
+import { V2, V2_2, V7 } from './data/version.js'
+import Service from './components/Service.jsx'
+import Finance from './components/Finance.jsx'
 import BrandBar from './components/v2/BrandBar.jsx'
 import Instagram from './components/Instagram.jsx'
 import Footer from './components/Footer.jsx'
@@ -54,7 +56,16 @@ export default function App() {
         <Classics headerRef={headerRef} />
         {/* Service + Finance merged into one scroll-driven chapter (client, 2026-09-30).
             Service.jsx / Finance.jsx are kept: render <Service /> <Finance /> here instead to restore. */}
-        <ServiceFinance />
+        {/* V7 (Alex, 2026-12-15: "Finance as a section of its own"): two sections in a
+            checkerboard (Service photo | text, Finance text | photo); V6 and older keep the merged chapter. */}
+        {V7 ? (
+          <>
+            <Service />
+            <Finance />
+          </>
+        ) : (
+          <ServiceFinance />
+        )}
         <About />
         {V2 ? <ReviewsEditorial /> : <Reviews />}
         <Instagram />

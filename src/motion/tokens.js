@@ -81,6 +81,21 @@ export const PIN = {
   classics: '+=85%', // client: ~one extra viewport; never below +=80%. 100% left ~450px of near-still after the type (critic #2)
 }
 
+/** V7 photo reveal = the Czinger Miami "beat" reveal (PRESTIGE/_____CZINGER PRESTIGE,
+ *  js/home_v2.js beatScroll — Alex, 2026-12-15: "look how we did Czinger"): a sideways wipe
+ *  with a raked leading edge, the picture settling under it; phones fade. Fractions of the
+ *  trigger range (start → end). */
+export const RAKE = {
+  start: 'top 90%',
+  end: 'bottom 10%',
+  slant: 16, // % the leading edge leans across the frame
+  wipe: 0.42, // the wipe's share of the range
+  settle: 0.55, // the picture's settle (scale + drift)
+  scale: 1.18,
+  drift: 2, // xPercent the picture drifts against the wipe
+  fade: 0.3, // phones: the fade's share
+}
+
 export const SCRUB = {
   stage: 0.8,
   reveal: 0.6,

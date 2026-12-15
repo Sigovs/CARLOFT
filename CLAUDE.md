@@ -163,6 +163,33 @@ American muscle; consignment; service/restoration/paint/body; finance).
   bubbles or swatches. Every list is built from the stock with a count per option — the dealer feed carries its own
   spellings ("8-Speed Automatic"), so no list is fixed. The make chips row stays, synced with the Make dropdown.
   VDP: **Specs before Description** (section renamed "Specs"; the V5 component branches on `V6`).
+- **2026-11-19 — V6 mobile round** (client, Gus on his phone; live at https://sigovs.github.io/CARLOFT/index_v6.html):
+  graphite mobile menu, the bar kept on screen in the open menu (scroll lock on the root — html is overflow: clip),
+  horizontal logo on phones from the top, About on near-black with the cars centred, Sell photo 4:3 like Service,
+  hero car lower with the 01/03 pill hidden on phones (swipe stays). **V6 is now frozen.**
+- **2026-12-15 — V7 (`index_v7.html`, `inventory_v7.html`, `vehicle_v7.html`)** (Alex: "делаем v7"): a layer on top
+  of the published V6 — the pages keep `data-edition="v6"` (every V6 rule applies) and add `data-cut="v7"`; flag `V7`,
+  `src/styles/v7.css` scoped to `:root[data-cut='v7']`; stock.js URLs follow the flag. Inner pages reuse `src/v6pages/`.
+  **Finance: "Financing available" + the dealer's lenders** (client): Capital One Auto Finance, Westlake Financial,
+  Credit Acceptance, Ally Auto, Santander Consumer USA, Woodside Credit — data and provenance in `src/data/v7/finance.js`.
+  Idea: financing for every car on the lot, classics included (Woodside's own site: "Exotic, Classic & Collector Car
+  Financing"). **Six cards with grey logos + a caption** (Alex: "grid из 6 cards с подписями"): logo files supplied by
+  Alex (`FINANCE LOGOS/` → `public/assets/lenders/`, all drawn as a CSS mask in one grey, equal optical area, ≥ 24px air
+  at the card sides); the caption = the lender name at the 14px floor, darker than the logo but at the AA minimum
+  (#807f7b, 4.6:1) — "smaller still" was met by growing the logos, not by going under 14px. 3 columns / 2 / 1 (a
+  container query; one row per card, logo left, on phones); every name on one line; each card links out (new tab).
+  No Woodside note (Alex: they did not ask for it). Fine print "Approval, rates and terms are set by the lender." at body size.
+  "Ask About Financing" stays the one ask. Heading "Financing available. / Classics included."; the Classics chips gain
+  "Finance". **Finance is its own section** (Alex: "сделал бы FINANCE отдельной секцией") — V7 renders Service.jsx +
+  Finance.jsx instead of the V6 pinned chapter — and **the two are a checkerboard, each with its own photo** (Alex:
+  "left фото | text, text | фото под ним"): from 1024 both split at exactly 50% of the section, so the photo corners
+  meet at one point; below 1024 both stack, photo edge to edge, on the same tokens. Finance photo = the red Lexus LC
+  from the V2 hero set (same graphite studio as the Service lift; the dim cockpit was against "every car well lit").
+  Both dark, on graphite (About too, so the seam is one ground). Finance car zoomed in (Alex: "приблизь машину");
+  the photo is a derived taller frame (`finance-v7-lexus`). Photo reveal = the Czinger rake (`data-reveal="rake"`, a
+  slanted clip wipe + settle, from Czinger home_v2 beatScroll; fade on phones). Rejected reveals: seam + light ("no
+  creative"), garage doors, a plain diagonal. Rejected: a logo wall, a lender marquee (the brand bar already spent it), sorting lenders by credit tier,
+  Finance as a photo-less light band (Alex wanted the photos).
 - **2026-11-12 — V4 (`index_v4.html`)** (Alex: "делай из v3 v4"): a copy of the V3 app tree in `src/v4/`
   (AppV4, useV4Motion, v4.css — class names keep the `v3-` prefix, each page loads only its own CSS).
   **V3 is frozen**; the next work on the Clutch-layout line goes into V4.

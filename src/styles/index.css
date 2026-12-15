@@ -15,3 +15,4 @@
 @import './stock.css'; /* V5 SRP + VDP (inventory_v5.html, vehicle_v5.html) — classes only they use */
 @import './v5.css'; /* index_v5.html, on top of V2.3, scoped to [data-release='v5'] */
 @import './v6.css'; /* the _v6 pages, on top of V5, scoped to [data-edition='v6'] */
+@import './v7.css'; /* the _v7 pages, on top of V6, scoped to [data-cut='v7'] */

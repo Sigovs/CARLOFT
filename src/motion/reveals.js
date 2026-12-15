@@ -1,5 +1,5 @@
 import { gsap, ScrollTrigger } from './gsap.js'
-import { CLIP, DIST, DUR, EASE, P, SCRUB, STAGGER, STAIR, START } from './tokens.js'
+import { CLIP, DIST, DUR, EASE, P, SCRUB, RAKE, STAGGER, STAIR, START } from './tokens.js'
 import { splitLines } from './lines.js'
 
 /**
@@ -46,7 +46,10 @@ export function bindSection(root, { isDesktop }) {
   const supports = q('[data-motion="support"]')
   const groupItems = q('[data-motion="group"]').flatMap((g) => [...g.children])
   const ctas = q('[data-motion="cta"]')
-  const step = isDesktop ? STAIR.x : STAIR.xMobile
+  // A root may cap the step at the clear air on the side the text comes from
+  // (data-stair-x / data-stair-x-m, px) so no held frame crosses a photo or the viewport.
+  const cap = Number(isDesktop ? root.dataset.stairX : root.dataset.stairXM) || Infinity
+  const step = Math.min(isDesktop ? STAIR.x : STAIR.xMobile, cap)
 
   const build = (masks, lines) => {
     const items = [...eyebrows, ...(masks || (heading ? [heading] : [])), ...supports, ...groupItems, ...ctas]
@@ -101,6 +104,38 @@ function batchCards(grid, isDesktop) {
  */
 function revealImage(media, variant, isDesktop) {
   const layer = media.firstElementChild
+
+  if (variant === 'rake') {
+    // V7 — the Czinger Miami reveal, ported (Alex, 2026-12-15: "look how we did Czinger in
+    // the end"; source: beatScroll in PRESTIGE/_____CZINGER PRESTIGE/js/home_v2.js). Desktop:
+    // the photo wipes in sideways with a RAKED leading edge (a parallelogram leaning
+    // RAKE.slant% across the frame) from the photo's outer screen edge towards the text —
+    // Service from the left, Finance from the right — while the picture settles from
+    // RAKE.scale with a small drift against the wipe. Phones: the photo fades up with the
+    // same settle. Scrubbed straight to the scroll. Owners (G6): clip / opacity on the
+    // media; scale + xPercent on the layer (Service's y drift is its own tween).
+    const fromRight = media.dataset.side === 'right'
+    const S = RAKE.slant
+    const cut = fromRight
+      ? [`polygon(100% 0%, 100% 0%, ${100 + S}% 100%, 100% 100%)`, `polygon(100% 0%, ${-S}% 0%, 0% 100%, 100% 100%)`]
+      : [`polygon(0% 0%, 0% 0%, ${-S}% 100%, 0% 100%)`, `polygon(0% 0%, ${100 + S}% 0%, 100% 100%, 0% 100%)`]
+    const dir = fromRight ? -1 : 1
+    const spare = () => Math.max(0, layer.offsetHeight - media.offsetHeight) // Service's tall layer
+    const tl = gsap.timeline({
+      scrollTrigger: { trigger: media, start: RAKE.start, end: RAKE.end, scrub: true, invalidateOnRefresh: true },
+    })
+    tl.to({}, { duration: 1 }, 0)
+    if (isDesktop) tl.fromTo(media, { clipPath: cut[0] }, { clipPath: cut[1], duration: RAKE.wipe, ease: 'power2.inOut' }, 0)
+    else tl.fromTo(media, { autoAlpha: 0 }, { autoAlpha: 1, duration: RAKE.fade, ease: 'none' }, 0)
+    tl.fromTo(
+      layer,
+      { scale: RAKE.scale, xPercent: -RAKE.drift * dir },
+      { scale: 1, xPercent: 0, duration: RAKE.settle, ease: 'power2.out' },
+      0,
+    )
+    gsap.fromTo(layer, { y: 0 }, { y: () => -spare(), ease: 'none', scrollTrigger: { trigger: media, start: 'top bottom', end: 'bottom top', scrub: SCRUB.reveal, invalidateOnRefresh: true } })
+    return
+  }
 
   if (variant === 'up') {
     // Service — the photograph RISES out of the dark room's edge (all widths).

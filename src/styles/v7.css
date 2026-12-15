@@ -1,0 +1,303 @@
+/* ==========================================================================
+   v7.css — the _v7 pages (<html data-cut="v7">), on top of V6 (data-edition="v6"
+   stays, so every V6 rule applies). Client round of 15 December. _v6 never moves.
+   ========================================================================== */
+
+/* ---------- Service and Finance as two sections (Alex, 2026-12-15) ----------
+   "Finance as a section of its own", then: "each with its own photo, a checkerboard —
+   photo | text, and under it text | photo". V6 merged them into one pinned chapter; V7
+   renders Service.jsx and Finance.jsx again, on the V2 dark token set.
+   Desktop (1024+): ONE split line at 50% of the section for both, so Service's photo
+   (left) and Finance's photo (right) meet at a single corner — the checkerboard — instead
+   of overlapping 48–84px (Service was 54%, Finance 50vw). Widths come from % of the
+   section, never 100vw (which counts a classic scrollbar: the text-to-photo air was 49px).
+   Below 1024 both stack: the photo edge to edge, then the text, on the same tokens. */
+:root[data-cut='v7'] :is(.service, .finance) {
+  --c-white: #141415;
+  --c-ground: #1b1b1c;
+  --c-ink: #f2f2f0;             /* 16.6:1 on #141415, 17.6:1 on graphite */
+  --c-ink-2: #bdbdb9;           /* ≥ 9.9:1 */
+  --c-ink-3: #9b9a96;           /* ≥ 6.6:1 */
+  --c-line: rgb(255 255 255 / 0.12);
+  --c-line-strong: rgb(255 255 255 / 0.34);
+  --hairline: 1px solid rgb(255 255 255 / 0.12);
+  --c-blue: #f2f2f0;
+  --c-blue-hover: #ffffff;
+  --c-deep: #f2f2f0;
+  --c-deep-hover: #ffffff;
+  --focus-ring: 2px solid #f2f2f0;
+  color: var(--c-ink);
+}
+
+:root[data-cut='v7'] .service {
+  background: var(--c-graphite); /* one ground from Classics to About: the checkerboard is the photos' */
+}
+
+:root[data-cut='v7'] .finance {
+  background: var(--c-graphite);
+}
+
+/* section labels in the accent, as on every dark section (v2_2.css) */
+:root[data-cut='v7'] #finance .eyebrow {
+  color: var(--c-accent);
+}
+
+/* the lender list switches to two columns on the text column's own width */
+:root[data-cut='v7'] .finance .chapter__text {
+  container-type: inline-size;
+}
+
+/* About → the seam under Finance: About's own ground was white under its dark photo, and a
+   fractional scroll position showed it as a 1px grey line (design critic, also in V6). */
+:root[data-cut='v7'] .about {
+  background: var(--c-graphite);
+}
+
+/* ----- below 1024: stacked, photo first, the two sections on one rhythm ----- */
+@media (max-width: 1023px) {
+  :root[data-cut='v7'] :is(.service, .finance) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding-block: 0;
+  }
+
+  :root[data-cut='v7'] :is(.service, .finance) .chapter__media {
+    position: relative;
+    inset: auto;
+    width: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 0;
+  }
+
+  :root[data-cut='v7'] :is(.service, .finance) .chapter__layer img {
+    object-position: var(--focus-m, var(--media-pos-m));
+  }
+
+  /* Service's text: the chapter padding, gutters both sides */
+  :root[data-cut='v7'] .service .chapter__text {
+    width: auto;
+    margin-left: 0;
+    padding: var(--pad-chapter-top) var(--gutter) var(--pad-chapter-bottom);
+  }
+
+  /* Finance's photo sits inside the container: bleed it out to the viewport edges */
+  :root[data-cut='v7'] .finance__grid {
+    display: grid;
+    gap: var(--pad-chapter-top);
+    padding-bottom: var(--pad-chapter-bottom);
+  }
+
+  :root[data-cut='v7'] .finance .chapter__media {
+    margin-inline: calc(-1 * var(--edge));
+  }
+
+  /* the Lexus fills 34% of its frame's width: drawn 1.5x about a point right of it, so it
+     lands near the middle of the 4:3 / 16:10 crop (≈ 55% across, 45% down) at about 65% of
+     the width; every edge of the scaled image stays outside the frame */
+  :root[data-cut='v7'] .finance .chapter__layer img {
+    transform: scale(1.5);
+    transform-origin: 94% 50%;
+  }
+
+  /* one measure for both stacked texts (Service has no cap), so their hairlines end together */
+  :root[data-cut='v7'] .finance .chapter__text {
+    max-width: none;
+  }
+}
+
+/* tablets: a wider frame than the phone's 4:3 so the photo does not fill the screen */
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root[data-cut='v7'] :is(.service, .finance) .chapter__media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ----- 1024+: the checkerboard on one line ----- */
+@media (min-width: 1024px) {
+  :root[data-cut='v7'] .service {
+    --media-w: 50%;
+  }
+
+  :root[data-cut='v7'] .finance {
+    --fin-w: 50%;
+    --text-max: 600px;
+    padding-block: var(--pad-chapter-top) var(--pad-chapter-bottom); /* Service's padding */
+  }
+
+  /* the column is the container's left half less 64px of air: the container is centred
+     on the section, so 50% of it ends exactly on the section's middle */
+  :root[data-cut='v7'] .finance .chapter__text {
+    max-width: min(var(--text-max), 50% - var(--s-8));
+  }
+
+  /* the car closer (Alex: "приблизь машину"): the picture is drawn in a box 2.2× the
+     column's width, shifted one column left, so the Lexus (34% of the frame's width, centred
+     at 68%) lands mid-column at ~75% of its width at every desktop size (1024: ~80%, the
+     nose still clear); cover keeps the height filled where the column is tall */
+  :root[data-cut='v7'] .finance .chapter__layer img {
+    width: 220%;
+    max-width: none;
+    margin-left: -100%;
+  }
+
+  /* the photo's outer edge, into About: a long eased fade to the shared ground (never a
+     cut, "как топором"); the edge where the two photos meet stays hard — the checkerboard */
+  :root[data-cut='v7'] .finance .chapter__media {
+    -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+  }
+}
+
+/* ---------- Finance: the dealer's lenders as six cards (client 2026-12-15; Alex: "a grid of
+   6 cards with text captions", "the logos all grey") ----------
+   Each card is one outbound link (new tab) to the lender's own site: the lender's mark in
+   one grey (the file is a CSS mask, whatever its own colours), the name under it as the
+   caption. 3 × 2 where the text column is 560px+ (container query), 2 × 3 below. Cards on
+   the dark ground: the V5 card radius, a hairline, a faint lift of the ground; hover / focus
+   lights the logo and the border and steps the arrow out. Cards never touch (gap ≥ 12px). */
+:root[data-cut='v7'] .lenders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--gap-lead-next);
+}
+
+@container (min-width: 560px) {
+  :root[data-cut='v7'] .lenders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+:root[data-cut='v7'] .lenders__item {
+  display: flex;
+}
+
+:root[data-cut='v7'] .lenders__card {
+  /* a fixed band for the mark, the caption under it: marks and first caption lines share
+     one line across a row, whether a name wraps or not */
+  display: grid;
+  flex: 1;
+  grid-template-rows: 52px auto;
+  align-content: start;
+  gap: var(--s-4);
+  position: relative;
+  min-height: 132px;
+  padding: var(--s-5) var(--s-2) var(--s-4); /* narrow sides: every name holds one line */
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--c-ink-2);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-s) var(--ease-out),
+    background-color var(--dur-s) var(--ease-out);
+}
+
+/* the mark: one grey, at one optical AREA for all six — width k·√ar, height k/√ar (ar = the
+   trimmed mark's width / height) — so the wide Woodside and the compact Ally weigh the same;
+   capped by the card's width and a 48px height */
+:root[data-cut='v7'] .lenders__logo {
+  /* Alex: "names smaller still" — the names are at the 14px floor (typography I7), so the
+     logos grow instead and the name reads smaller beside them */
+  --k: 78px;
+  display: block;
+  place-self: center;
+  /* air at the sides (Alex): a wide mark (Woodside) never runs to the card's edge */
+  width: min(100% - 2 * var(--s-5), calc(var(--k) * sqrt(var(--ar, 3))));
+  height: min(48px, calc(var(--k) / sqrt(var(--ar, 3))));
+  background: #b4b3af; /* 8.7:1 on the card — the logo reads well above its name (Alex) */
+  -webkit-mask: var(--logo) no-repeat center / contain;
+  mask: var(--logo) no-repeat center / contain;
+  transition: background-color var(--dur-s) var(--ease-out);
+}
+
+/* the caption: the lender's name */
+:root[data-cut='v7'] .lenders__name {
+  font-size: 0.875rem; /* 14 — the functional floor (typography I7); Alex: "smaller names" */
+  font-weight: 400;
+  line-height: 1.3;
+  text-align: center;
+  white-space: nowrap; /* one line (Alex) — the card's width is set so the longest fits */
+  color: #807f7b; /* well below the logo (Alex: "darker still"): 4.55:1 — the AA floor for 14px */
+  transition: color var(--dur-s) var(--ease-out);
+}
+
+:root[data-cut='v7'] .lenders__icon {
+  /* the outbound arrow sits in the card's corner, off the caption line */
+  position: absolute;
+  top: var(--s-3);
+  right: var(--s-3);
+  width: 12px;
+  height: 12px;
+  color: #807f7b;
+  transition:
+    color var(--dur-s) var(--ease-out),
+    transform var(--dur-s) var(--ease-out);
+}
+
+:root[data-cut='v7'] .lenders__card:is(:hover, :focus-visible) {
+  border-color: rgb(255 255 255 / 0.28);
+  background: rgb(255 255 255 / 0.06);
+  color: var(--c-ink);
+}
+
+:root[data-cut='v7'] .lenders__card:is(:hover, :focus-visible) .lenders__logo {
+  background: var(--c-ink);
+}
+
+:root[data-cut='v7'] .lenders__card:is(:hover, :focus-visible) .lenders__name {
+  color: var(--c-ink-2);
+}
+
+/* narrow columns (phones): one card per row, the logo left and the name right, so the
+   longest name ("Capital One Auto Finance") still holds one line at 14px */
+@container (max-width: 399px) {
+  :root[data-cut='v7'] .lenders {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-2);
+  }
+
+  :root[data-cut='v7'] .lenders__card {
+    grid-template-columns: 104px minmax(0, 1fr);
+    grid-template-rows: 44px;
+    align-items: center;
+    min-height: 72px;
+    /* right: the arrow (12px at --s-4) plus --s-3 of air before the name */
+    padding: var(--s-3) calc(var(--s-4) + 12px + var(--s-3)) var(--s-3) var(--s-4);
+  }
+
+  :root[data-cut='v7'] .lenders__logo {
+    justify-self: start;
+    --k: 66px;
+    width: min(100%, calc(var(--k) * sqrt(var(--ar, 3))));
+  }
+
+  :root[data-cut='v7'] .lenders__name {
+    text-align: left;
+  }
+
+  :root[data-cut='v7'] .lenders__icon {
+    top: 50%;
+    right: var(--s-4);
+    translate: 0 -50%;
+  }
+}
+
+:root[data-cut='v7'] .lenders__card:is(:hover, :focus-visible) .lenders__icon {
+  color: var(--c-accent);
+  transform: translate(2px, -2px);
+}
+
+:root[data-cut='v7'] .lenders__fine {
+  margin-top: var(--s-4);
+  font-size: var(--fs-body); /* 16 → 17 — the 15px line read as fine print (Alex: "very small") */
+  color: var(--c-ink-2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-cut='v7'] .lenders__card:is(:hover, :focus-visible) .lenders__icon {
+    transform: none;
+  }
+}

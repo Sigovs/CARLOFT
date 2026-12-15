@@ -14,6 +14,7 @@
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 import { gsap, ScrollTrigger } from './gsap.js'
+import { V7 } from '../data/version.js'
 
 let lenis = null
 
@@ -29,7 +30,10 @@ export function scrollToY(y, { immediate = false } = {}) {
 
 export function scrollToEl(el, { immediate = false } = {}) {
   if (!el) return
-  if (lenis) lenis.scrollTo(el, { offset: -marginTop(el), immediate, force: true })
+  // V7 (2026-12-15): Lenis already honours the target's scroll-margin-top, so the extra
+  // offset counted the header twice — every menu link landed 86px low, the previous
+  // section showing above the heading (measured on V6 and V7 alike). V6 and older keep it.
+  if (lenis) lenis.scrollTo(el, { offset: V7 ? 0 : -marginTop(el), immediate, force: true })
   else el.scrollIntoView({ behavior: immediate ? 'auto' : 'smooth', block: 'start' })
 }
 
