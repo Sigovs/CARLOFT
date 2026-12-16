@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { brand, navLinks } from '../data/brand.js'
 import Icon from './Icon.jsx'
 import { lockScroll, unlockScroll } from '../motion/scroll.js'
-import { V2, V2_2, V2_3, V5, V6, PAGE } from '../data/version.js'
+import { V2, V2_2, V2_3, V5, V6, V8, PAGE } from '../data/version.js'
+import InventoryMenu from './v8/InventoryMenu.jsx'
+import { VIEWS } from '../data/v8/views.js'
 import { HOME_URL, pageHref } from '../data/v5/stock.js'
 import { logoLight, logoV22, logoV23, logoV5 } from '../data/v2/logo.js'
 import LogoMark from './v2/LogoMark.jsx'
@@ -33,6 +35,8 @@ const HEADER_LEAD = 120
 const SOLID = V5 && PAGE !== 'home'
 /** V5: Inventory goes to the SRP; on the inner pages the other links go home. */
 const hrefFor = (href) => (V5 ? pageHref(href, PAGE) : href)
+/** the menu item of the page you are on: the SRP is Inventory; V8's section pages are their own item */
+const isCurrent = (href) => (V5 && PAGE === 'srp' && href === '#inventory') || (V8 && href === `#${PAGE}`)
 
 export default function Header({ ref }) {
   const headerRef = useRef(null)
@@ -161,9 +165,13 @@ export default function Header({ ref }) {
           <ul className="header__links">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a className="header__link" href={hrefFor(l.href)} aria-current={V5 && PAGE === 'srp' && l.href === '#inventory' ? 'page' : undefined}>
-                  {l.label}
-                </a>
+                {V8 && l.href === '#inventory' ? (
+                  <InventoryMenu />
+                ) : (
+                  <a className="header__link" href={hrefFor(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+                    {l.label}
+                  </a>
+                )}
               </li>
             ))}
           </ul>
@@ -199,10 +207,23 @@ export default function Header({ ref }) {
           <ul className="header__sheet-links">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <a className="header__sheet-link" href={hrefFor(l.href)} onClick={() => setOpen(false)}>
+                <a className="header__sheet-link" href={hrefFor(l.href)} aria-current={isCurrent(l.href) ? 'page' : undefined} onClick={() => setOpen(false)}>
                   {l.label}
                   <Icon name="arrow-right" />
                 </a>
+                {/* V8: Inventory's three views under it, as a row of chips (Alex, 2026-12-16) */}
+                {V8 && l.href === '#inventory' ? (
+                  <ul className="header__sheet-sub" aria-label="Inventory views">
+                    {VIEWS.map((v) => (
+                      <li key={v.key}>
+                        <a className="header__sheet-chip" href={v.href} onClick={() => setOpen(false)}>
+                          {v.label}
+                          <span className="tabular">{v.count}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>

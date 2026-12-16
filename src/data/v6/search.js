@@ -6,7 +6,7 @@
  * No price filter (the client: "remove price"; price stays in the sort).
  * The V5 search in ../v5/stock.js stays as published.
  */
-import { stock, MILE_STOPS } from '../v5/stock.js'
+import { live as stock, MILE_STOPS } from '../v5/stock.js' // V8: the sold cars are out (live === stock before V8)
 
 /* model keys carry their make: "Porsche|911" — a model only means something under its make */
 export const modelKey = (v) => `${v.make}|${v.model}`

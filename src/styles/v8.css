@@ -1,0 +1,1022 @@
+/* ==========================================================================
+   v8.css — the _v8 pages (<html data-run="v8">), on top of the approved V7
+   (data-cut="v7" stays, so every V7 rule applies). Alex, 2026-12-16: "design the
+   dropdowns — Inventory → Featured, Sold — and the other sub pages: Sell & Consign,
+   Classics, Service, Finance, About → map and address". _v7 never moves.
+   ========================================================================== */
+
+/* ---------- 1 · The Inventory dropdown (desktop bar) ----------
+   A graphite plate under the word, the scrolled bar's own surface (#151516 on the
+   #0f0f10 bar, the V7 lender cards' fill): three rows — a car from the set, the view's
+   name, its count. Labels #f2f2f0 (16.6:1), counts #9b9a96 (6.6:1), the current view in
+   Miami Blue. A 12px invisible bridge keeps the hover alive across the gap. */
+:root[data-run='v8'] .drop {
+  position: relative;
+}
+
+:root[data-run='v8'] .header .drop__btn {
+  gap: var(--s-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+:root[data-run='v8'] .drop__chev {
+  width: 14px;
+  height: 14px;
+  transition: transform var(--dur-s) var(--ease-out);
+}
+
+:root[data-run='v8'] .drop[data-open] .drop__chev {
+  transform: rotate(180deg);
+}
+
+:root[data-run='v8'] .header .drop[data-open] .drop__btn {
+  color: var(--c-on-dark);
+}
+
+:root[data-run='v8'] .drop__panel {
+  position: absolute;
+  top: calc(100% + var(--s-3));
+  left: calc(-1 * var(--s-4));
+  z-index: 2;
+  width: 344px;
+  padding: var(--s-2);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  background: #151516;
+  box-shadow: 0 28px 56px -20px rgb(0 0 0 / 0.7);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity var(--dur-s) var(--ease-out),
+    transform var(--dur-s) var(--ease-out),
+    visibility 0s linear var(--dur-s);
+}
+
+/* the bridge over the gap between the word and the plate */
+:root[data-run='v8'] .drop__panel::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--s-3) - 1px) 0 auto;
+  height: var(--s-3);
+}
+
+:root[data-run='v8'] .drop[data-open] .drop__panel {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--dur-s) var(--ease-out),
+    transform var(--dur-s) var(--ease-out),
+    visibility 0s;
+}
+
+:root[data-run='v8'] .drop__list {
+  display: grid;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-run='v8'] .drop__item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: var(--s-4);
+  min-height: 68px;
+  padding: var(--s-2);
+  border-radius: 8px;
+  color: #f2f2f0;
+  text-decoration: none;
+  transition: background-color var(--dur-xs) var(--ease-out);
+}
+
+:root[data-run='v8'] .drop__item:is(:hover, :focus-visible) {
+  background: rgb(255 255 255 / 0.06);
+}
+
+:root[data-run='v8'] .drop__item:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: -2px;
+}
+
+/* the stock photographs are white studio frames: a light plate, the car whole */
+:root[data-run='v8'] .drop__thumb {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f4f4f2;
+}
+
+:root[data-run='v8'] .drop__thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:root[data-run='v8'] .drop__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+:root[data-run='v8'] .drop__label {
+  font-size: var(--fs-nav);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+}
+
+:root[data-run='v8'] .drop__meta {
+  font-size: var(--fs-eyebrow);
+  line-height: var(--lh-tight);
+  color: #9b9a96;
+}
+
+:root[data-run='v8'] .drop__item[aria-current='page'] .drop__label {
+  color: var(--c-accent);
+}
+
+:root[data-run='v8'] .drop__arrow {
+  width: 16px;
+  height: 16px;
+  color: #9b9a96;
+  transition: transform var(--dur-xs) var(--ease-out), color var(--dur-xs) var(--ease-out);
+}
+
+:root[data-run='v8'] .drop__item:is(:hover, :focus-visible) .drop__arrow {
+  color: var(--c-accent);
+  transform: translateX(2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-run='v8'] :is(.drop__panel, .drop__chev, .drop__arrow) {
+    transition: none;
+  }
+  :root[data-run='v8'] .drop__panel {
+    transform: none;
+  }
+  :root[data-run='v8'] .drop__item:is(:hover, :focus-visible) .drop__arrow {
+    transform: none;
+  }
+}
+
+/* ---------- 2 · The phone menu: Inventory's views as chips under it ---------- */
+:root[data-run='v8'] .header__sheet-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0 0 var(--s-5);
+  list-style: none;
+}
+
+:root[data-run='v8'] .header__sheet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid rgb(242 242 240 / 0.34);
+  border-radius: 999px;
+  font-size: var(--fs-nav);
+  font-weight: 500;
+  color: #f2f2f0;
+  text-decoration: none;
+}
+
+:root[data-run='v8'] .header__sheet-chip span {
+  color: #9b9a96;
+}
+
+:root[data-run='v8'] .header__sheet-chip:is(:hover, :focus-visible) {
+  border-color: #f2f2f0;
+}
+
+:root[data-run='v8'] .header__sheet-link[aria-current='page'] {
+  color: #f2f2f0;
+}
+
+/* the section page you are on: white in the bar, as on the SRP */
+:root[data-run='v8'] .header .header__link[aria-current='page'] {
+  color: var(--c-on-dark);
+}
+
+/* ---------- 3 · Inventory views: All · Featured · Sold (SRP head, light grey) ---------- */
+:root[data-run='v8'] .inv-views {
+  margin-top: var(--s-5);
+}
+
+:root[data-run='v8'] .inv-views__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-run='v8'] .inv-views__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-4);
+  border: 1px solid rgb(23 25 28 / 0.28);
+  border-radius: 999px;
+  font-size: var(--fs-nav);
+  font-weight: 600;
+  color: var(--c-ink);
+  text-decoration: none;
+  transition: border-color var(--dur-xs) var(--ease-out), background-color var(--dur-xs) var(--ease-out);
+}
+
+:root[data-run='v8'] .inv-views__n {
+  font-weight: 500;
+  color: #4a4d53; /* 5.4:1 on the grey */
+}
+
+:root[data-run='v8'] .inv-views__tab:is(:hover, :focus-visible) {
+  border-color: var(--c-ink);
+}
+
+:root[data-run='v8'] .inv-views__tab[aria-current='page'] {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: #ffffff;
+}
+
+:root[data-run='v8'] .inv-views__tab[aria-current='page'] .inv-views__n {
+  color: rgb(255 255 255 / 0.72);
+}
+
+:root[data-run='v8'] .inv-col__lede {
+  max-width: var(--measure-body);
+  margin-top: var(--s-5);
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .inv-col {
+  padding-top: var(--s-6);
+}
+
+/* Sold: the same card, no link, no price; the photograph under a dark SOLD plate */
+:root[data-run='v8'] .inv-sold .card__media {
+  position: relative;
+}
+
+:root[data-run='v8'] .inv-sold .card__img img {
+  filter: saturate(0.6);
+  opacity: 0.82;
+}
+
+:root[data-run='v8'] .inv-sold__plate {
+  position: absolute;
+  top: var(--s-3);
+  left: var(--s-3);
+  padding: var(--s-1) var(--s-3);
+  border-radius: 4px;
+  background: #17191c;
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: var(--tr-eyebrow);
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+:root[data-run='v8'] .inv-sold__status {
+  color: var(--c-ink-3);
+}
+
+:root[data-run='v8'] .inv-col__ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  margin-top: var(--s-7);
+  padding: var(--pad-panel);
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+/* ---------- 4 · The section pages (sell/classics/service/finance/about_v8) ----------
+   The home page's dark family from Sell to the footer, on the V7 dark tokens. */
+:root[data-run='v8'] .sub {
+  --c-white: #141415;
+  --c-ground: #1b1b1c;
+  --c-ink: #f2f2f0;             /* 17.6:1 on graphite */
+  --c-ink-2: #bdbdb9;           /* ≥ 9.9:1 */
+  --c-ink-3: #9b9a96;           /* ≥ 6.6:1 */
+  --c-line: rgb(255 255 255 / 0.12);
+  --c-line-strong: rgb(255 255 255 / 0.34);
+  --hairline: 1px solid rgb(255 255 255 / 0.12);
+  --focus-ring: 2px solid #f2f2f0;
+  background: var(--c-graphite);
+  color: var(--c-ink);
+}
+
+:root[data-run='v8'] .sub .eyebrow {
+  color: var(--c-accent); /* section labels in the accent, as on every dark home section */
+}
+
+:root[data-run='v8'] .sub .stock-crumbs ol {
+  color: var(--c-ink-3);
+}
+
+:root[data-run='v8'] .sub .stock-crumbs a {
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .sub .stock-crumbs :is(a:is(:hover, :focus-visible), [aria-current]) {
+  color: var(--c-ink);
+}
+
+/* ----- the page head: text | photo, the home sections' checkerboard as the first screen ----- */
+:root[data-run='v8'] .sub-head {
+  position: relative;
+  overflow: hidden;
+}
+
+:root[data-run='v8'] .sub-head__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  /* a long eased fade into the ground at the foot, never a cut */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 62%, rgb(0 0 0 / 0.55) 82%, transparent 100%);
+}
+
+:root[data-run='v8'] .sub-head__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus-m, 50% 50%);
+  transform: scale(var(--head-zoom-m, 1)); /* phones: the car closer, as on desktop */
+  transform-origin: var(--head-origin-m, 50% 50%);
+}
+
+:root[data-run='v8'] .sub-head__inner {
+  position: relative;
+  padding-top: var(--s-5);
+}
+
+:root[data-run='v8'] .sub-head__copy {
+  margin-top: var(--s-6);
+}
+
+:root[data-run='v8'] .sub-head__title {
+  margin-top: var(--gap-eyebrow);
+  color: var(--c-ink);
+}
+
+:root[data-run='v8'] .sub-head__lead {
+  max-width: var(--measure-lead);
+  margin-top: var(--gap-head-lead);
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .sub-head__actions {
+  margin-top: var(--gap-cta);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  :root[data-run='v8'] .sub-head__media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root[data-run='v8'] .sub-head {
+    display: flex;
+    align-items: center;
+    min-height: clamp(560px, calc(86svh - var(--header-h)), 760px);
+  }
+
+  /* the right half of the section, edge to edge; the same 50% split as the home checkerboard */
+  :root[data-run='v8'] .sub-head__media {
+    position: absolute;
+    inset: 0 0 0 50%;
+    aspect-ratio: auto;
+  }
+
+  :root[data-run='v8'] .sub-head__media img {
+    object-position: var(--head-focus, var(--focus-d, 50% 50%));
+    /* bring the car closer where the frame was composed wider than half a screen */
+    transform: scale(var(--head-zoom, 1));
+    transform-origin: var(--head-origin, 50% 50%);
+  }
+
+  :root[data-run='v8'] .sub-head__inner {
+    padding-block: var(--s-6) var(--s-9);
+  }
+
+  :root[data-run='v8'] .sub-head__copy {
+    max-width: min(600px, 50% - var(--s-8));
+    margin-top: var(--s-8);
+  }
+}
+
+/* the secondary ask on the dark pages: an outline (V2: secondaries are outlines), not the
+   light Classics fill — the page's dark tokens turned that fill's label light-on-light */
+:root[data-run='v8'] .sub .btn--on-dark {
+  --btn-bg: transparent;
+  --btn-fg: #f2f2f0;
+  --btn-border: rgb(242 242 240 / 0.6);
+}
+
+:root[data-run='v8'] .sub .btn--on-dark:is(:hover, :focus-visible, :active) {
+  --btn-bg: #f2f2f0;
+  --btn-fg: #0f0f10;
+  --btn-border: #f2f2f0;
+}
+
+/* on load — the page head is in view from the first frame, so it enters with time, not
+   scroll: the photo rakes in from the right (V7's Czinger reveal, as a one-off), the copy
+   steps in from the left like the home staircase. `backwards` only: nothing is held after. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-run='v8'] .sub-head__media {
+    animation: v8-rake 1.15s cubic-bezier(0.65, 0, 0.35, 1) 0.05s backwards;
+  }
+
+  :root[data-run='v8'] .sub-head__media img {
+    animation: v8-settle 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  :root[data-run='v8'] .sub-head__copy > * {
+    animation: v8-step 0.8s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  :root[data-run='v8'] .sub-head__copy > :nth-child(2) { animation-delay: 0.08s; }
+  :root[data-run='v8'] .sub-head__copy > :nth-child(3) { animation-delay: 0.16s; }
+  :root[data-run='v8'] .sub-head__copy > :nth-child(4) { animation-delay: 0.24s; }
+  :root[data-run='v8'] .sub-head__copy > :nth-child(5) { animation-delay: 0.32s; }
+}
+
+@keyframes v8-rake {
+  from { clip-path: polygon(100% 0%, 100% 0%, 116% 100%, 100% 100%); }
+  to { clip-path: polygon(100% 0%, -16% 0%, 0% 100%, 100% 100%); }
+}
+
+@keyframes v8-settle {
+  from { transform: scale(1.14); }
+}
+
+@keyframes v8-step {
+  from { opacity: 0; transform: translateX(-32px); }
+}
+
+/* ----- content bands ----- */
+:root[data-run='v8'] .sub-sec {
+  padding-top: var(--pad-chapter-top);
+}
+
+:root[data-run='v8'] .sub > :last-child {
+  padding-bottom: var(--pad-chapter-bottom);
+}
+
+:root[data-run='v8'] .sub-sec__head {
+  max-width: 760px;
+  margin-bottom: var(--gap-cta);
+}
+
+:root[data-run='v8'] .sub-sec__head .h2 {
+  margin-top: var(--gap-eyebrow);
+}
+
+:root[data-run='v8'] .sub-sec__num {
+  margin-right: 0.9em;
+}
+
+:root[data-run='v8'] .sub-sec__lede {
+  max-width: var(--measure-lead);
+  margin-top: var(--gap-head-lead);
+  color: var(--c-ink-2);
+}
+
+/* a band whose content is narrow (the lender grid): the head left, the content right */
+@media (min-width: 1024px) {
+  :root[data-run='v8'] .sub-sec--split > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--s-8);
+  }
+
+  :root[data-run='v8'] .sub-sec--split .sub-sec__head {
+    margin-bottom: 0;
+  }
+}
+
+/* rows: the Service list's numbered hairlines */
+:root[data-run='v8'] .sub-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: var(--hairline);
+}
+
+:root[data-run='v8'] .sub-rows li {
+  border-top: var(--hairline);
+}
+
+:root[data-run='v8'] .sub-rows__item {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+:root[data-run='v8'] .sub-rows__num {
+  align-self: start;
+  padding-top: 3px;
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  color: var(--c-ink-3);
+}
+
+:root[data-run='v8'] .sub-rows__body {
+  display: grid;
+  gap: var(--s-1);
+}
+
+:root[data-run='v8'] .sub-rows__text {
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .sub-rows__arrow {
+  width: 20px;
+  height: 20px;
+  color: var(--c-ink-3);
+  transition: transform var(--dur-xs) var(--ease-out), color var(--dur-xs) var(--ease-out);
+}
+
+:root[data-run='v8'] .sub-rows__item--link:is(:hover, :focus-visible) .sub-rows__title {
+  color: var(--c-accent);
+}
+
+:root[data-run='v8'] .sub-rows__item--link:is(:hover, :focus-visible) .sub-rows__arrow {
+  color: var(--c-accent);
+  transform: translateX(3px);
+}
+
+@media (min-width: 768px) {
+  :root[data-run='v8'] .sub-rows__item {
+    grid-template-columns: 56px minmax(0, 1fr) 20px;
+    padding-block: var(--s-6);
+  }
+
+  :root[data-run='v8'] .sub-rows__body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: baseline;
+    gap: var(--s-6);
+  }
+
+  :root[data-run='v8'] .sub-rows__title {
+    font-size: var(--fs-h3);
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: var(--tr-h3);
+    line-height: var(--lh-h3);
+  }
+}
+
+/* Sell: the two paths, a card each with its own photograph */
+:root[data-run='v8'] .sub-paths {
+  display: grid;
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  :root[data-run='v8'] .sub-paths {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-6);
+  }
+
+  /* the two cards line up (Alex: "align them"): the text holds two lines in both, so the
+     steps and the asks start at the same height whichever text is longer */
+  :root[data-run='v8'] .sub-path__text {
+    min-height: calc(2em * var(--lh-body));
+  }
+}
+
+:root[data-run='v8'] .sub-path {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  background: #141415;
+}
+
+:root[data-run='v8'] .sub-path__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+:root[data-run='v8'] .sub-path__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus-d, 50% 50%);
+}
+
+:root[data-run='v8'] .sub-path__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--pad-panel);
+}
+
+:root[data-run='v8'] .sub-path__text {
+  margin-top: var(--s-3);
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .sub-steps {
+  align-self: stretch;
+  margin: var(--s-5) 0 var(--gap-cta);
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-run='v8'] .sub-steps li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-top: var(--hairline);
+  font-size: var(--fs-body);
+}
+
+:root[data-run='v8'] .sub-steps__body {
+  display: grid;
+  gap: 2px;
+}
+
+:root[data-run='v8'] .sub-steps__title {
+  font-weight: 600;
+  color: var(--c-ink);
+}
+
+:root[data-run='v8'] .sub-steps__text {
+  font-size: var(--fs-small);
+  line-height: var(--lh-small);
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .sub-steps__n {
+  font-family: var(--font-display);
+  font-size: var(--fs-eyebrow);
+  font-weight: 700;
+  color: var(--c-ink-3);
+}
+
+:root[data-run='v8'] .sub-path .btn {
+  margin-top: auto;
+}
+
+/* ----- the enquiry card: the VDP trade card, set on the graphite page ----- */
+:root[data-run='v8'] .sub-card {
+  border: 1px solid rgb(255 255 255 / 0.08); /* the card's edge on the same ground */
+  background:
+    radial-gradient(ellipse 46% 58% at 74% 34%, rgb(255 255 255 / 0.055) 0%, rgb(255 255 255 / 0.02) 48%, transparent 72%),
+    radial-gradient(ellipse 34% 30% at 16% 82%, rgb(255 255 255 / 0.035) 0%, transparent 70%),
+    #141415;
+}
+
+:root[data-run='v8'] .sub .vdp-trade-card .section-title {
+  color: #f2f2f0;
+}
+
+:root[data-run='v8'] .sub-card .vdp-trade-card__copy {
+  align-self: start;
+}
+
+@media (min-width: 1024px) {
+  :root[data-run='v8'] .sub-card .vdp-trade-card__copy {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+  }
+}
+
+:root[data-run='v8'] .sub .vdp-trade-card button.btn--secondary.vdp-trade__cta {
+  --btn-bg: #f2f2f0;
+  --btn-fg: #0f0f10;
+  --btn-border: #f2f2f0;
+}
+
+:root[data-run='v8'] .sub .vdp-trade-card button.btn--secondary.vdp-trade__cta:is(:hover, :focus-visible, :active) {
+  --btn-bg: #ffffff;
+  --btn-fg: #0f0f10;
+  --btn-border: #ffffff;
+}
+
+:root[data-run='v8'] .sub-form__group {
+  display: grid;
+  gap: var(--s-2);
+}
+
+:root[data-run='v8'] .sub-form__group-title {
+  font-weight: 600;
+}
+
+:root[data-run='v8'] .sub-field--wide {
+  grid-column: 1 / -1;
+}
+
+:root[data-run='v8'] .sub-field__opt {
+  color: rgb(242 242 240 / 0.6); /* 7.1:1 on the plate */
+}
+
+:root[data-run='v8'] .sub-textarea {
+  height: auto;
+  min-height: 120px;
+  padding-block: var(--s-3);
+  resize: vertical;
+  line-height: var(--lh-body);
+}
+
+:root[data-run='v8'] .sub-pills {
+  grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
+}
+
+:root[data-run='v8'] .sub-form__status {
+  padding: var(--s-3) var(--s-4);
+  border: 1px solid rgb(20 243 255 / 0.4);
+  border-radius: 8px;
+  background: rgb(20 243 255 / 0.06);
+  color: #f2f2f0;
+}
+
+:root[data-run='v8'] .sub-form__status:focus {
+  outline: none;
+}
+
+/* ----- Finance: the lenders on the page's own column, the estimator card ----- */
+:root[data-run='v8'] .sub-lenders {
+  container-type: inline-size;
+  max-width: 760px;
+}
+
+:root[data-run='v8'] .sub-lenders .lenders {
+  margin-top: 0;
+}
+
+:root[data-run='v8'] .sub-est__result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--s-3) var(--s-2) 0;
+}
+
+:root[data-run='v8'] .sub-est__value {
+  margin-top: var(--s-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: var(--tr-display);
+  color: #f2f2f0;
+}
+
+:root[data-run='v8'] .sub-est__value span {
+  margin-left: var(--s-1);
+  font-size: var(--fs-h3);
+  color: var(--c-ink-3);
+}
+
+:root[data-run='v8'] .sub-est__financed {
+  margin-top: var(--s-3);
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .sub-est__result .btn {
+  margin-top: var(--gap-lead-next);
+}
+
+:root[data-run='v8'] .sub-est__fine {
+  max-width: 44ch;
+  margin-top: var(--s-5);
+  color: var(--c-ink-3);
+}
+
+:root[data-run='v8'] .sub-est__apr {
+  max-width: 50%;
+}
+
+@media (min-width: 1024px) {
+  :root[data-run='v8'] .sub-est {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  :root[data-run='v8'] .sub-est__result {
+    padding: 0;
+  }
+}
+
+/* ----- About: visit — the details and the map ----- */
+:root[data-run='v8'] .sub-visit {
+  display: grid;
+  gap: var(--s-6);
+}
+
+@media (min-width: 1024px) {
+  :root[data-run='v8'] .sub-visit {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: stretch;
+    gap: var(--s-8);
+  }
+}
+
+:root[data-run='v8'] .sub-visit__list {
+  align-self: start;
+  margin: 0;
+  border-bottom: var(--hairline);
+}
+
+:root[data-run='v8'] .sub-visit__row {
+  display: grid;
+  gap: var(--s-2);
+  padding-block: var(--s-5);
+  border-top: var(--hairline);
+}
+
+:root[data-run='v8'] .sub-visit__row dd {
+  margin: 0;
+}
+
+:root[data-run='v8'] .sub .sub-visit__row .eyebrow {
+  color: var(--c-ink-3);
+}
+
+:root[data-run='v8'] .sub-visit__row a {
+  color: var(--c-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color var(--dur-xs) var(--ease-out);
+}
+
+:root[data-run='v8'] .sub-visit__row a:is(:hover, :focus-visible) {
+  color: var(--c-accent);
+}
+
+:root[data-run='v8'] .sub-map {
+  position: relative;
+  height: 400px; /* a fixed height on phones: an aspect ratio plus a min-height widened the map past the screen */
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  background: #1b1b1c;
+}
+
+@media (min-width: 1024px) {
+  :root[data-run='v8'] .sub-map {
+    height: auto;
+    min-height: 440px;
+  }
+}
+
+/* Google's map, turned to the site's night: grey, inverted, softened */
+:root[data-run='v8'] .sub-map iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: grayscale(1) invert(0.9) contrast(0.88);
+}
+
+:root[data-run='v8'] .sub-map__btn {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4); /* clear of Google's place card (top left) and its attribution (bottom) */
+}
+
+/* ----- About: the five doors ----- */
+:root[data-run='v8'] .sub-tiles {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:root[data-run='v8'] .sub-tile {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: var(--s-4);
+  height: 100%;
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: 12px;
+  background: #141415;
+  color: var(--c-ink);
+  text-decoration: none;
+  transition: border-color var(--dur-xs) var(--ease-out), background-color var(--dur-xs) var(--ease-out);
+}
+
+:root[data-run='v8'] .sub-tile__media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+:root[data-run='v8'] .sub-tile__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus-d, 50% 50%);
+}
+
+:root[data-run='v8'] .sub-tile__body {
+  display: grid;
+  gap: 2px;
+}
+
+:root[data-run='v8'] .sub-tile__text {
+  color: var(--c-ink-2);
+}
+
+:root[data-run='v8'] .sub-tile__arrow {
+  width: 20px;
+  height: 20px;
+  color: var(--c-ink-3);
+  transition: color var(--dur-xs) var(--ease-out), transform var(--dur-xs) var(--ease-out);
+}
+
+:root[data-run='v8'] .sub-tile:is(:hover, :focus-visible) {
+  border-color: rgb(255 255 255 / 0.28);
+  background: #19191a;
+}
+
+:root[data-run='v8'] .sub-tile:is(:hover, :focus-visible) .sub-tile__arrow {
+  color: var(--c-accent);
+  transform: translateX(3px);
+}
+
+@media (min-width: 768px) {
+  :root[data-run='v8'] .sub-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  :root[data-run='v8'] .sub-tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  :root[data-run='v8'] .sub-tile {
+    grid-template-columns: minmax(0, 1fr) 20px;
+    grid-template-rows: auto 1fr;
+    align-items: end;
+    padding: var(--s-2) var(--s-2) var(--s-4);
+  }
+
+  :root[data-run='v8'] .sub-tile__media {
+    grid-column: 1 / -1;
+  }
+
+  :root[data-run='v8'] .sub-tile__body {
+    padding-left: var(--s-2);
+  }
+
+  :root[data-run='v8'] .sub-tile__arrow {
+    margin-right: var(--s-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-run='v8'] :is(.sub-rows__item--link, .sub-tile):is(:hover, :focus-visible) :is(.sub-rows__arrow, .sub-tile__arrow) {
+    transform: none;
+  }
+}
+
+/* the menu's row dividers belong to the rows, not to the chips inside the Inventory row */
+:root[data-run='v8'] .header__sheet-sub li + li {
+  border-top: 0;
+}

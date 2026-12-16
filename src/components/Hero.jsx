@@ -1,3 +1,4 @@
+import { linkTo } from '../data/v5/stock.js'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { brand } from '../data/brand.js'
@@ -208,7 +209,7 @@ export default function Hero() {
                     <a
                       key={a.label}
                       className={`btn${a.variant === 'secondary' ? ' btn--photo' : ''}`}
-                      href={a.href}
+                      href={linkTo(a.href)}
                     >
                       {a.label}
                       <Icon name="arrow-right" />

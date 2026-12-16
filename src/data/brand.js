@@ -96,4 +96,5 @@ export const topicLabels = {
   visit: 'Planning a visit',
   car: 'An illustrative listing',
   carfax: 'A CARFAX vehicle history report',
+  'car-search': 'Finding a car like the ones we sold',
 }

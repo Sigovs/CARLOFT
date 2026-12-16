@@ -1,3 +1,4 @@
+import { linkTo } from '../data/v5/stock.js'
 import Icon from './Icon.jsx'
 import { photos, photoProps } from '../data/photos.js'
 import { V7 } from '../data/version.js'
@@ -54,7 +55,7 @@ export default function Finance() {
             </>
           )}
           <div className="actions" data-motion="cta">
-            <a className="btn" href="#contact?topic=finance">
+            <a className="btn" href={linkTo('#contact?topic=finance')}>
               Ask About Financing
               <Icon name="arrow-right" />
             </a>

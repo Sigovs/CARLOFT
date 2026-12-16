@@ -6,8 +6,8 @@ import { StockPage, Crumbs, StockCard, TitleText } from './StockPage.jsx'
 import AskDrawer from './AskDrawer.jsx'
 import CarBar from './CarBar.jsx'
 import SaveShare from './SaveShare.jsx'
-import { V6 } from '../../data/version.js'
-import { HOME_URL, SRP_URL, fmtMiles, fmtPrice, similarTo, stockById, stockTitle } from '../../data/v5/stock.js'
+import { V6, V8 } from '../../data/version.js'
+import { HOME_URL, SRP_URL, fmtMiles, fmtPrice, linkTo, similarTo, stockById, stockTitle } from '../../data/v5/stock.js'
 
 const pad = (n) => String(n).padStart(2, '0')
 
@@ -140,7 +140,7 @@ export default function Vdp() {
                   Call {brand.contact.phone.value}
                 </a>
                 {/* secondary ask (Alex): an outline button, not a text link */}
-                <a className="btn btn--secondary vdp__outline" href={`${HOME_URL}#finance`}>
+                <a className="btn btn--secondary vdp__outline" href={V8 ? linkTo('#contact?topic=finance') : `${HOME_URL}#finance`}>
                   Financing and trade-ins
                   <Icon name="arrow-right" />
                 </a>
@@ -361,7 +361,7 @@ function PaymentEstimator({ v }) {
             <p className="small vdp-pay__financed tabular">
               {fmtPrice(financed)} financed over {term} months
             </p>
-            <a className="btn vdp-pay__cta" href={`${HOME_URL}#finance`}>
+            <a className="btn vdp-pay__cta" href={V8 ? linkTo('#contact?topic=finance') : `${HOME_URL}#finance`}>
               Apply for financing
               <Icon name="arrow-right" />
             </a>

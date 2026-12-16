@@ -3,7 +3,9 @@ import Icon from '../Icon.jsx'
 import { brand } from '../../data/brand.js'
 import { scrollToY } from '../../motion/scroll.js'
 import { StockPage, Crumbs, StockCard } from '../v5/StockPage.jsx'
-import { HOME_URL, SORTS, stock } from '../../data/v5/stock.js'
+import { HOME_URL, SORTS, live as stock } from '../../data/v5/stock.js' // V8: the cars for sale (all 21 before V8)
+import { V8 } from '../../data/version.js'
+import { ViewTabs } from '../v8/InventoryViews.jsx'
 import {
   LISTS,
   MAKES,
@@ -134,6 +136,8 @@ export default function Srp() {
             {/* sort beside the title and the count (Alex, 2026-11-17) */}
             <SortSelect value={f.sort} onChange={(v) => set({ sort: v })} />
           </div>
+          {/* V8: All · Featured · Sold (Alex, 2026-12-16) */}
+          {V8 ? <ViewTabs current="all" /> : null}
         </div>
       </section>
 

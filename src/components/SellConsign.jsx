@@ -1,3 +1,4 @@
+import { linkTo } from '../data/v5/stock.js'
 import { useRef } from 'react'
 import Icon from './Icon.jsx'
 import { useSellSequence } from '../motion/useSellSequence.js'
@@ -145,7 +146,7 @@ export default function SellConsign() {
                 <h3 className="title sell__path-title">{p.title}</h3>
                 <p className="body sell__path-text">{p.text}</p>
                 <div className="actions sell__path-actions">
-                  <a className={`btn${p.cta.variant === 'secondary' ? ' btn--secondary' : ''}`} href={p.cta.href}>
+                  <a className={`btn${p.cta.variant === 'secondary' ? ' btn--secondary' : ''}`} href={linkTo(p.cta.href)}>
                     {p.cta.label}
                     <Icon name="arrow-right" />
                   </a>

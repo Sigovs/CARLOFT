@@ -12,7 +12,7 @@
  */
 
 import { asset } from '../asset.js'
-import { V6, V7 } from '../version.js'
+import { V6, V7, V8 } from '../version.js'
 
 const N = {
   'porsche-918-spyder-2015': 3, 'porsche-911-gt2rs-2018': 4, 'porsche-911-sport-classic-2023': 4,
@@ -58,6 +58,17 @@ export const stock = [
   car('ford-mustang-gt500-2021', { year: 2021, make: 'Ford', model: 'Mustang', trim: 'Shelby GT500', body: 'Coupe', color: 'Orange', drive: 'Rear-wheel drive', transmission: 'Automatic', mileage: 6500, price: 89000, stockNo: 'CL-1021', added: 2 }),
   car('chevrolet-corvette-z06-2026', { year: 2026, make: 'Chevrolet', model: 'Corvette', trim: 'Z06', body: 'Convertible', color: 'Blue', drive: 'Rear-wheel drive', transmission: 'Automatic', mileage: 500, price: 139000, stockNo: 'CL-1026', added: 1 }),
 ]
+
+/* ---- V8: Featured and Sold (Alex, 2026-12-16: "Inventory → featured, sold") ----
+   SIMULATED like the rest: six of the sample cars are marked sold, so they leave the
+   search and show on the Sold page instead; Featured = the home page's seven + two. */
+export const SOLD_IDS = new Set([
+  'porsche-918-spyder-2015', 'ford-gt-2006', 'nissan-skyline-gtr-2000',
+  'porsche-911-speedster-2019', 'porsche-911-gt2rs-2018', 'mercedes-maybach-s580-2024',
+])
+/** the cars for sale: V8 takes the sold ones out; every earlier edition sees all 21 */
+export const live = V8 ? stock.filter((v) => !SOLD_IDS.has(v.id)) : stock
+export const soldStock = stock.filter((v) => SOLD_IDS.has(v.id))
 
 export const stockTitle = (v) => `${v.make} ${v.model}${v.trim ? ` ${v.trim}` : ''}`
 export const stockById = (id) => stock.find((v) => v.id === id) || null
@@ -131,7 +142,7 @@ export const activeCount = (f) => f.make.length + panelCount(f)
 /** Similar listings for the VDP: same body first, then same make, never itself. */
 export function similarTo(v, n = 3) {
   const score = (x) => (x.body === v.body ? 2 : 0) + (x.make === v.make ? 1 : 0)
-  return stock
+  return live
     .filter((x) => x.id !== v.id)
     .sort((a, b) => score(b) - score(a) || Math.abs(a.price - v.price) - Math.abs(b.price - v.price))
     .slice(0, n)
@@ -144,15 +155,46 @@ export const HOME_TO_STOCK = {
   gt350: 'ford-mustang-gt350-2020', cayman: 'porsche-718-cayman-gts-2022',
   'range-rover': 'land-rover-range-rover-2024', g63: 'mercedes-amg-g63-2025',
 }
-/* each edition's pages link to their own three (V7 → _v7, V6 → _v6, V5 → _v5) */
-const ED = V7 ? 'v7' : V6 ? 'v6' : 'v5'
+/* each edition's pages link to their own three (V8 → _v8, V7 → _v7, V6 → _v6, V5 → _v5) */
+const ED = V8 ? 'v8' : V7 ? 'v7' : V6 ? 'v6' : 'v5'
 export const SRP_URL = `inventory_${ED}.html`
 export const HOME_URL = `index_${ED}.html`
 export const vdpUrl = (id) => `vehicle_${ED}.html?id=${encodeURIComponent(id)}`
+export const featuredStock = live.filter((v) => Object.values(HOME_TO_STOCK).includes(v.id) || ['porsche-911-sport-classic-2023', 'porsche-911-gt3-2024'].includes(v.id))
+
+/** V8: the section pages, and the Inventory views (SRP ?view=featured | sold) */
+export const SUB = {
+  sell: `sell_${ED}.html`, classics: `classics_${ED}.html`, service: `service_${ED}.html`,
+  finance: `finance_${ED}.html`, about: `about_${ED}.html`,
+  featured: `inventory_${ED}.html?view=featured`, sold: `inventory_${ED}.html?view=sold`,
+}
+const SUB_OF = { '#sell': SUB.sell, '#classics': SUB.classics, '#service': SUB.service, '#finance': SUB.finance, '#about': SUB.about }
+
+/**
+ * V8 (Alex, 2026-12-16: "link everything to the index properly"): every ask on the home
+ * page and the VDP goes to the page that answers it — the section's own page, and its
+ * form where the ask is a question. Earlier editions keep their in-page anchors.
+ */
+const V8_LINKS = {
+  '#inventory': SRP_URL,
+  '#sell': SUB.sell,
+  '#classics': SUB.classics,
+  '#service': SUB.service,
+  '#finance': SUB.finance,
+  '#about': SUB.about,
+  '#contact?topic=sell': `${SUB.sell}#sell-form?topic=sell`,
+  '#contact?topic=consign': `${SUB.sell}#paths`,
+  '#contact?topic=classics': `${SUB.classics}#classics-form`,
+  '#contact?topic=service': `${SUB.service}#service-form`,
+  '#contact?topic=finance': `${SUB.finance}#finance-form`,
+  '#contact?topic=visit': `${SUB.about}#visit`,
+}
+export const linkTo = (href) => (V8 && V8_LINKS[href]) || href
 
 /** A header / footer link from an inner page: the home page's section, or the SRP. */
 export function pageHref(href, page) {
   if (href === '#inventory') return SRP_URL
+  if (V8 && SUB_OF[href]) return SUB_OF[href] // V8: the menu goes to the section's own page
   // #contact… stays on the page: every page ends in the same footer (#contact).
   if (page !== 'home' && href.startsWith('#') && !href.startsWith('#contact')) return `${HOME_URL}${href}`
   return href

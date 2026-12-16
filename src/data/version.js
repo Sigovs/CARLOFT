@@ -52,3 +52,13 @@ export const PAGE = (typeof document !== 'undefined' && document.documentElement
  * :root[data-cut='v7']. The _v6 pages never move.
  */
 export const V7 = V6 && document.documentElement.dataset.cut === 'v7'
+
+/**
+ * V8 — the inner pages round (Alex, 2026-12-16: V7 approved; "design the dropdowns —
+ * Inventory → Featured, Sold — and make the other sub pages: Sell & Consign, Classics,
+ * Service, Finance, About → map and address"). A layer ON TOP of V7 (the pages keep
+ * data-cut="v7"): index/inventory/vehicle_v8 + sell/classics/service/finance/about_v8.
+ * Changes branch on this flag or live in src/styles/v8.css, scoped to
+ * :root[data-run='v8']. The _v7 pages never move.
+ */
+export const V8 = V7 && document.documentElement.dataset.run === 'v8'

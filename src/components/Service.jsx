@@ -1,3 +1,4 @@
+import { linkTo } from '../data/v5/stock.js'
 import { brand } from '../data/brand.js'
 import Icon from './Icon.jsx'
 import { photos, photoProps } from '../data/photos.js'
@@ -74,7 +75,7 @@ export default function Service() {
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
           ) : (
-            <a className="btn" href="#contact?topic=service">
+            <a className="btn" href={linkTo('#contact?topic=service')}>
               Contact Our Repair Shop
               <Icon name="arrow-right" />
             </a>

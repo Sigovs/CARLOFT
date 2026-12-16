@@ -1,7 +1,8 @@
 import { brand, footerColumns, topicLabels } from '../data/brand.js'
 import { vehicleTitle, vehicles } from '../data/inventory.js'
 import { photos, photoProps } from '../data/photos.js'
-import { V2, V2_2, V2_3, V5, PAGE } from '../data/version.js'
+import { V2, V2_2, V2_3, V5, V8, PAGE } from '../data/version.js'
+import { footerColumnsV8 } from '../data/v8/views.js'
 import { pageHref, stockById, stockTitle } from '../data/v5/stock.js'
 import { logoLight, logoV22, logoV23 } from '../data/v2/logo.js'
 import LogoMark from './v2/LogoMark.jsx'
@@ -55,7 +56,7 @@ export default function Footer({ route }) {
             <p className="small footer__descriptor">{brand.descriptor}</p>
           </div>
 
-          {footerColumns.map((col) => (
+          {(V8 ? footerColumnsV8 : footerColumns).map((col) => (
             <nav className="footer__col" key={col.title} aria-label={col.title}>
               <h3 className="eyebrow footer__heading">{col.title}</h3>
               <ul className="footer__links">

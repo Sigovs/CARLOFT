@@ -1,3 +1,4 @@
+import { linkTo } from '../data/v5/stock.js'
 import { useRef } from 'react'
 import Icon from './Icon.jsx'
 import { brand } from '../data/brand.js'
@@ -54,7 +55,7 @@ export default function About() {
             ))}
           </ul>
           <div className="actions" data-motion="cta">
-            <a className="btn btn--secondary" href="#contact?topic=visit">
+            <a className="btn btn--secondary" href={linkTo('#contact?topic=visit')}>
               Plan a Visit
               <Icon name="arrow-right" />
             </a>

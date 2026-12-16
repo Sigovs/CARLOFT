@@ -1,3 +1,4 @@
+import { linkTo } from '../data/v5/stock.js'
 import { memo, useRef } from 'react'
 import Icon from './Icon.jsx'
 import { V2_3, V7 } from '../data/version.js'
@@ -69,11 +70,11 @@ function Classics({ headerRef }) {
               </ul>
             </div>
             <div className="actions classics__actions" data-motion="cta">
-              <a className="btn" href="#contact?topic=classics">
+              <a className="btn" href={linkTo('#contact?topic=classics')}>
                 Ask About Classics
                 <Icon name="arrow-right" />
               </a>
-              <a className="btn btn--on-dark" href="#service">
+              <a className="btn btn--on-dark" href={linkTo('#service')}>
                 Restoration Services
                 <Icon name="arrow-right" />
               </a>

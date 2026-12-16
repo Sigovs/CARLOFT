@@ -190,6 +190,21 @@ American muscle; consignment; service/restoration/paint/body; finance).
   slanted clip wipe + settle, from Czinger home_v2 beatScroll; fade on phones). Rejected reveals: seam + light ("no
   creative"), garage doors, a plain diagonal. Rejected: a logo wall, a lender marquee (the brand bar already spent it), sorting lenders by credit tier,
   Finance as a photo-less light band (Alex wanted the photos).
+- **2026-12-16 — V7 approved and frozen; V8 = the inner pages** (Alex: "dropdowns: Inventory → featured, sold; the
+  other sub pages: Sell & Consign, Classics, Service, Finance, About → map and address"). A layer on top of V7
+  (`data-run="v8"`, flag `V8`, `src/styles/v8.css`, `src/components/v8/`, `src/v8pages/`, data `src/data/v8/views.js`):
+  `index/inventory/vehicle_v8.html` + `sell/classics/service/finance/about_v8.html` (`data-page` picks the page).
+  **Inventory dropdown** = a disclosure button (hover, click, keyboard; Escape returns focus) opening a graphite plate:
+  All inventory · Featured · Sold, each with a car photo and its count; on phones the three are chips under Inventory.
+  The other menu items go to their own pages. **Sold** = 6 of the simulated cars (`SOLD_IDS` in stock.js), out of the
+  V8 search (`live`), shown with a SOLD plate, no price, no VDP; **Featured** = the home seven + 911 Sport Classic + GT3.
+  Views = `inventory_v8.html?view=featured|sold`, tabs under the SRP title. **Section pages**: dark graphite, a page
+  head of text | the home section's photo (50% split, eased fade at the foot, framed closer per page), then content
+  bands and an enquiry card (the VDP trade card; a mockup that says nothing was sent); `#<form>?topic=` pre-ticks a
+  topic. About = address, phone, email + a Google map (grey-inverted), five doors to the other pages; no hours (not
+  published). Copy only from the home sections — no invented claims. Every home-page ask links to the page that
+  answers it (`linkTo()` in stock.js; Alex: "link everything to the index"). Sell / Consign steps = title + one line
+  of what happens, the PRESTIGE "sell your car" grammar (Alex: "look at our other projects"); the two cards align.
 - **2026-11-12 — V4 (`index_v4.html`)** (Alex: "делай из v3 v4"): a copy of the V3 app tree in `src/v4/`
   (AppV4, useV4Motion, v4.css — class names keep the `v3-` prefix, each page loads only its own CSS).
   **V3 is frozen**; the next work on the Clutch-layout line goes into V4.
