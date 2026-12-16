@@ -1,1 +1,0 @@
-import{I as e,U as t,V as n}from"./inventory-Xll6zifR.js";import"./motion-Drn3Qtg0.js";import{t as r}from"./Vdp-NY79boTN.js";var i=t(),a=n(),o=e();(0,a.createRoot)(document.getElementById(`root`)).render((0,o.jsx)(i.StrictMode,{children:(0,o.jsx)(r,{})}));
