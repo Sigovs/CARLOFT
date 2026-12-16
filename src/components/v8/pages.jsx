@@ -5,6 +5,7 @@ import { SubPage, PageHead, Section, Rows, LeadCard, CONTACT } from './SubPage.j
 import { brand } from '../../data/brand.js'
 import { photos, photoProps } from '../../data/photos.js'
 import { financePhoto } from '../../data/v7/finance.js'
+import { asset } from '../../data/asset.js'
 import { SRP_URL, SUB, fmtPrice, live } from '../../data/v5/stock.js'
 
 /**
@@ -339,18 +340,16 @@ export function FinancePage() {
 }
 
 /* ==================================== About ==================================== */
-/* the home hero's red 911 (generated studio frame, V2.2) — the Inventory door on the dark ground */
-const HERO_911 = { file: 'hero-gen-911-red', variants: [960, 1600, 2560], suffixLargest: true, width: 2560, height: 1440, alt: '', focus: { desktop: '55% 55%', mobile: '55% 55%' } }
 
 export function AboutPage() {
   const c = brand.contact
   const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(`CAR LOFT, ${c.address.value}`)}&z=15&output=embed`
   const tiles = [
-    { title: 'Inventory', text: 'Every car on the lot.', href: SRP_URL, photo: HERO_911 },
-    { title: 'Sell & Consign', text: 'Sell it to us, or let us sell it.', href: SUB.sell, photo: photos.sell },
-    { title: 'Classics', text: 'Buy, sell, consign, restore.', href: SUB.classics, photo: photos.classics },
-    { title: 'Service & Restoration', text: 'Repairs, paint, body, restoration.', href: SUB.service, photo: photos.service },
-    { title: 'Finance', text: 'Six lenders, classics included.', href: SUB.finance, photo: financePhoto },
+    { title: 'Inventory', text: 'Every car on the lot.', href: SRP_URL, tile: 'tile-inventory' },
+    { title: 'Sell & Consign', text: 'Sell it to us, or let us sell it.', href: SUB.sell, tile: 'tile-sell' },
+    { title: 'Classics', text: 'Buy, sell, consign, restore.', href: SUB.classics, tile: 'tile-classics' },
+    { title: 'Service & Restoration', text: 'Repairs, paint, body, restoration.', href: SUB.service, tile: 'tile-service' },
+    { title: 'Finance', text: 'Six lenders, classics included.', href: SUB.finance, tile: 'tile-finance' },
   ]
   return (
     <SubPage title="About & visit">
@@ -415,11 +414,8 @@ export function AboutPage() {
             <li key={t.title}>
               <a className="sub-tile" href={t.href}>
                 <span className="sub-tile__media" aria-hidden="true">
-                  {t.photo.file ? (
-                    <img {...photoProps({ ...t.photo, sizes: '(min-width: 1024px) 260px, 50vw' })} alt="" loading="lazy" decoding="async" />
-                  ) : (
-                    <img src={t.photo.src} alt="" width="960" height="640" loading="lazy" decoding="async" />
-                  )}
+                  {/* each a 4:3 crop of the section's photo with the car in the middle (Alex: "centre them") */}
+                  <img src={asset(`assets/${t.tile}.webp`)} alt="" width="720" height="540" loading="lazy" decoding="async" />
                 </span>
                 <span className="sub-tile__body">
                   <span className="title sub-tile__title">{t.title}</span>
