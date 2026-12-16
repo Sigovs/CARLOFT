@@ -762,6 +762,18 @@
   grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr));
 }
 
+/* Phones: equal columns are too narrow for the longer topics ("Restoration" ran out of
+   its pill on Service at 390, "Excellent" on the VDP trade card at 320) — the pills wrap at their own width and share the row. */
+@media (max-width: 767px) {
+  :root[data-run='v8'] .vdp-trade__pills {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  :root[data-run='v8'] .vdp-trade__pills > * {
+    flex: 1 1 auto;
+  }
+}
+
 :root[data-run='v8'] .sub-form__status {
   padding: var(--s-3) var(--s-4);
   border: 1px solid rgb(20 243 255 / 0.4);
