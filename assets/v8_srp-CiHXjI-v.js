@@ -1,1 +1,0 @@
-import{H as e,L as t,W as n}from"./inventory-Dsae7tlr.js";import"./motion-B1_n9dgi.js";import{n as r,t as i}from"./Srp-DB6Mixbz.js";var a=n(),o=e(),s=t(),c=new URLSearchParams(window.location.search).get(`view`);(0,o.createRoot)(document.getElementById(`root`)).render((0,s.jsx)(a.StrictMode,{children:c===`featured`||c===`sold`?(0,s.jsx)(r,{view:c}):(0,s.jsx)(i,{})}));
